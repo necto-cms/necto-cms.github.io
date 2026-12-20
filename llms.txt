@@ -1,0 +1,46 @@
+# XTO (necto)
+
+> XTO is a free collection of 19 browser-based developer, security, and privacy tools at https://xto.icu. No signup or account is required. 10 of the 19 tools run 100% locally with no network requests; the rest call an external API only when you use them. The site is a static export and tool logic runs client-side.
+
+Key facts:
+- Site: https://xto.icu/
+- Tools index: https://xto.icu/tools/
+- Products: https://xto.icu/products/
+- License: MIT (2026)
+- Analytics note: Google Analytics 4 and Google AdSense load on every page of the site.
+
+## Tools that run 100% locally (no network requests)
+
+- [Hash Generator](https://xto.icu/tools/hash-generator/): Computes MD5, SHA-1, SHA-256, SHA-512, SHA-3, and RIPEMD-160 hashes in the browser; input never leaves the page.
+- [AI Prompt Lab](https://xto.icu/tools/prompt-lab/): Analyzes prompt quality, generates mutations, compares diffs, estimates token counts, and runs consistency stress tests for LLM prompts; client-side with no API key.
+- [Log Readers Hub](https://xto.icu/tools/log-reader/): Client-side log parsers. The [Laravel Log Reader](https://xto.icu/tools/log-reader/laravel/) filters and searches laravel.log in the browser with no upload; Apache and Nginx parsers are marked coming soon.
+- [DeepSeek Usage Dashboard](https://xto.icu/tools/deepseek-usage/): Parses DeepSeek API CSV usage exports in the browser to show token consumption, costs, cache hit rates, and model breakdowns.
+- [Docker Builder](https://xto.icu/tools/docker-builder/): Visual builder that generates Dockerfiles and docker-compose.yml with multi-stage builds, health checks, and templates such as LEMP, MERN, Laravel, and WordPress.
+- [Docker Visualizer](https://xto.icu/tools/docker-visualizer/): Parses a Dockerfile or docker-compose.yml in the browser and visualizes stages, services, ports, volumes, networks, and dependencies.
+- [Image Token Calculator](https://xto.icu/tools/image-token-calculator/): Estimates vision-model input tokens and cost for images across OpenAI GPT-4o, Anthropic Claude, and Google Gemini; images are measured locally.
+- [Message Chain](https://xto.icu/tools/blockchain-message/): Creates sequential AES-256 encrypted messages chained with SHA-256 hashes so any tampering breaks the chain.
+- [Key Forge](https://xto.icu/tools/key-forge/): Generates API keys, passwords, and passphrases with exact entropy, brute-force time estimates across six attack scenarios, and a per-position search odometer.
+- [Secret Split](https://xto.icu/tools/secret-split/): Splits a seed phrase or master key into n shares with Shamir's Secret Sharing over GF(256); any k shares recover the secret, fewer reveal nothing. Includes QR codes per share.
+
+## Tools that call an external service only when used
+
+- [Encrypt / Decrypt](https://xto.icu/tools/encrypt-decrypt/): Encrypts and decrypts text in the browser. Basic mode uses a passphrase (CryptoJS); Advanced mode uses AES-256-GCM with PBKDF2-SHA256, raw 256-bit keys, and optional compression via Web Crypto. The optional Decoy Image cover search calls Wikimedia Commons and Picsum.
+- [JavaScript Obfuscator](https://xto.icu/tools/javascript-obfuscator/): Free online JS obfuscator with four levels: Basic, Balanced, Maximum (identifier renaming, string-array encoding, control-flow flattening, dead-code injection), and Domain Verified, which locks code to allowed domains via a Cloudflare Worker HMAC check. Code is processed locally; Domain Verified registers domains and a shared secret with the verification worker.
+- [Browser Fingerprint](https://xto.icu/tools/browser-fingerprint/): Scans canvas and audio hashes, WebGL GPU info, fonts, WebRTC IP leaks, and computes a privacy risk score. The scan runs in the browser; public IP lookup uses api.ipify.org and the WebRTC leak test contacts a public STUN server.
+- [P2P File Drop](https://xto.icu/tools/p2p-file-drop/): Sends files directly browser-to-browser over WebRTC with AES-256-GCM encryption; no server stores the file. Quick Connect uses the public PeerJS Cloud signaling server and public STUN; manual mode exchanges Base64 invite and answer codes by hand.
+- [P2P Chat](https://xto.icu/tools/p2p-chat/): Free encrypted browser-to-browser chat. Messages are encrypted with AES-256-GCM using PBKDF2-SHA256 (100,000 iterations) and carried over WebRTC data channels. Quick Connect uses PeerJS Cloud signaling with a 6-character room code plus public STUN; Manual Exchange skips the signaling server. No account, no database, no logs; messages live in memory only.
+- [Device Bridge](https://xto.icu/tools/device-bridge/): Pairs your own devices once via QR, then sends files, clipboard, and text over WebRTC with AES-256-GCM. Uses PeerJS Cloud signaling and public STUN; no TURN relay yet.
+- [Online Web IDE](https://xto.icu/tools/web-ide/): Client-side HTML, CSS, and JavaScript sandbox with multi-file editing, live preview, and a console. Library search uses api.cdnjs.com and loads packages from cdnjs or unpkg.
+- [URL Shortener](https://xto.icu/tools/url-shortener/): Creates zero-knowledge encrypted links on xto.icu (the decryption key stays in the URL fragment; the Worker stores only ciphertext) and plain 301 short links on the separate short domain เฺ.com (punycode xn--o4cl.com): path links are permanent, while the optional free subdomain <id>.เฺ.com expires after 30 days. Links are stored in Cloudflare KV.
+- [AI Image Generator](https://xto.icu/tools/ai-image-generator/): Generates images from text prompts using Stable Diffusion XL via Cloudflare Workers AI; prompts are sent to the configured worker only when you click Generate. No account or watermark.
+
+## Products
+
+- [PulseX](https://pulse-x.xto.icu/): Social-media intelligence workspace for X — search public posts, profiles, and analytics with your own TwitterAPI.io key; no X account or login.
+- [Tab Spotlight](https://chromewebstore.google.com/detail/tab-spotlight/negahjfbjgiagccpoclgjibkhibollne): Chrome extension that adds Spotlight-style tab switching by tab title, URL, or domain.
+- [XTO Mobile](https://play.google.com/store/apps/details?id=icu.xto.mobile): Offline Android privacy toolkit — hash generator, AES encryption, password vault, and file protector.
+
+## Other pages
+
+- [Products](https://xto.icu/products/): Overview of PulseX, Tab Spotlight, and XTO Mobile.
+- [About](https://xto.icu/about/): About NECTO (xto).
