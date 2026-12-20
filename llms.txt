@@ -34,6 +34,13 @@ Key facts:
 - [URL Shortener](https://xto.icu/tools/url-shortener/): Creates zero-knowledge encrypted links on xto.icu (the decryption key stays in the URL fragment; the Worker stores only ciphertext) and plain 301 short links on the separate short domain เฺ.com (punycode xn--o4cl.com): path links are permanent, while the optional free subdomain <id>.เฺ.com expires after 30 days. Links are stored in Cloudflare KV.
 - [AI Image Generator](https://xto.icu/tools/ai-image-generator/): Generates images from text prompts using Stable Diffusion XL via Cloudflare Workers AI; prompts are sent to the configured worker only when you click Generate. No account or watermark.
 
+## Guides
+
+- [Guides index](https://xto.icu/guides/): Step-by-step tutorials for XTO tools.
+- [How to Obfuscate JavaScript](https://xto.icu/guides/how-to-obfuscate-javascript/): JavaScript obfuscation techniques (identifier renaming, string-array encoding, control-flow flattening, dead-code injection, domain locking), how to obfuscate JS in the browser, and honest limits.
+- [P2P Chat Online Guide](https://xto.icu/guides/p2p-chat-online-guide/): How browser-to-browser chat works — WebRTC data channels, AES-256-GCM message encryption, signaling vs Manual Exchange, and what the signaling server can see.
+- [Private URL Shortener Guide](https://xto.icu/guides/private-url-shortener-guide/): How zero-knowledge encrypted short links work (AES-256-GCM, key in the # fragment), what the server knows, and when plain short links on เฺ.com are the better choice.
+
 ## Products
 
 - [PulseX](https://pulse-x.xto.icu/): Social-media intelligence workspace for X — search public posts, profiles, and analytics with your own TwitterAPI.io key; no X account or login.
