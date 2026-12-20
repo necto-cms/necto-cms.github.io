@@ -38,14 +38,14 @@ Key facts:
 
 - [Guides index](https://xto.icu/guides/): Step-by-step tutorials for XTO tools.
 - [How to Obfuscate JavaScript](https://xto.icu/guides/how-to-obfuscate-javascript/): JavaScript obfuscation techniques (identifier renaming, string-array encoding, control-flow flattening, dead-code injection, domain locking), how to obfuscate JS in the browser, and honest limits.
-- [P2P Chat Online Guide](https://xto.icu/guides/p2p-chat-online-guide/): How browser-to-browser chat works — WebRTC data channels, AES-256-GCM message encryption, signaling vs Manual Exchange, and what the signaling server can see.
+- [P2P Chat Online Guide](https://xto.icu/guides/p2p-chat-online-guide/): How browser-to-browser chat works: WebRTC data channels, AES-256-GCM message encryption, signaling vs Manual Exchange, and what the signaling server can see.
 - [Private URL Shortener Guide](https://xto.icu/guides/private-url-shortener-guide/): How zero-knowledge encrypted short links work (AES-256-GCM, key in the # fragment), what the server knows, and when plain short links on เฺ.com are the better choice.
 
 ## Products
 
-- [PulseX](https://pulse-x.xto.icu/): Social-media intelligence workspace for X — search public posts, profiles, and analytics with your own TwitterAPI.io key; no X account or login.
+- [PulseX](https://pulse-x.xto.icu/): Social-media intelligence workspace for X, search public posts, profiles, and analytics with your own TwitterAPI.io key; no X account or login.
 - [Tab Spotlight](https://chromewebstore.google.com/detail/tab-spotlight/negahjfbjgiagccpoclgjibkhibollne): Chrome extension that adds Spotlight-style tab switching by tab title, URL, or domain.
-- [XTO Mobile](https://play.google.com/store/apps/details?id=icu.xto.mobile): Offline Android privacy toolkit — hash generator, AES encryption, password vault, and file protector.
+- [XTO Mobile](https://play.google.com/store/apps/details?id=icu.xto.mobile): Offline Android privacy toolkit, hash generator, AES encryption, password vault, and file protector.
 
 ## Other pages
 
