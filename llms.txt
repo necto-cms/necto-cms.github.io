@@ -1,13 +1,14 @@
 # XTO (necto)
 
-> XTO is a free collection of 19 browser-based developer, security, and privacy tools at https://xto.icu. No signup or account is required. 10 of the 19 tools run 100% locally with no network requests; the rest call an external API only when you use them. The site is a static export and tool logic runs client-side.
+> XTO is a free collection of 19 browser-based developer, security, and privacy tools at https://xto.icu. No signup or account is required. 10 of the 19 tools run 100% locally with no network requests; the rest call an external API only when you use them. The site is a static export and tool logic runs client-side. It also hosts Crypto Note (https://xto.icu/notes/), a standalone public, append-only note app: notes are encrypted and decrypted in the browser with Web Crypto, and a Cloudflare Worker stores ciphertext and public chain metadata in Cloudflare D1.
 
 Key facts:
 - Site: https://xto.icu/
 - Tools index: https://xto.icu/tools/
 - Products: https://xto.icu/products/
+- Crypto Note: https://xto.icu/notes/
 - License: MIT (2026)
-- Analytics note: Google Analytics 4 and Google AdSense load on every page of the site.
+- Analytics note: Google Analytics 4 and Google AdSense load on every page of the main site. They do not load on Crypto Note pages (/notes/*), which have no third-party analytics or ad scripts in v1.
 
 ## Tools that run 100% locally (no network requests)
 
@@ -46,6 +47,10 @@ Key facts:
 - [PulseX](https://pulse-x.xto.icu/): Social-media intelligence workspace for X, search public posts, profiles, and analytics with your own TwitterAPI.io key; no X account or login.
 - [Tab Spotlight](https://chromewebstore.google.com/detail/tab-spotlight/negahjfbjgiagccpoclgjibkhibollne): Chrome extension that adds Spotlight-style tab switching by tab title, URL, or domain.
 - [XTO Mobile](https://play.google.com/store/apps/details?id=icu.xto.mobile): Offline Android privacy toolkit, hash generator, AES encryption, password vault, and file protector.
+
+## Crypto Note
+
+- [Crypto Note](https://xto.icu/notes/): Public, append-only note app on xto.icu. Notes are encrypted and decrypted in the browser with Web Crypto (AES-256-GCM content, PBKDF2-HMAC-SHA256 with 600,000 iterations, ECDSA P-256 signatures); the /notes-api Cloudflare Worker stores ciphertext and public chain metadata in Cloudflare D1. Addresses (xto1..., 36 characters) require two mandatory 256-character passphrases (private and transfer); note IDs are nt1... (29 characters). Every block has the same public shape: the block type is hidden, and a fixed 16-slot, 1024-byte key envelope carries the owner slot, up to 15 share slots, and random padding with no public share marker. Reading a shared version needs only its share passphrase; reading your own versions and signing also need the address signing key from the address backup or browser vault, unlocked with the private passphrase. The public explorer shows the latest 100 blocks per page. A note has at most one pending transfer; the sender can cancel it, and it expires after 30 days. Crypto Note v1 loads no Google Analytics, AdSense, or other third-party analytics or ad scripts on /notes/*. The /notes-api worker sees request metadata, including IP addresses, and does not store raw IPs: IP-based rate-limit buckets are keyed by HMAC-SHA256 hashes of the IP with a server-side pepper, and address-scoped buckets are keyed by the public address. Known limits: the owner slot cannot be tested for passphrase guesses from the public chain alone because it is wrapped with a key derived from the address signing key; share slots and transfer wrapped keys are public and can be tested offline against passphrase guesses (generated 256-character passphrases have 1,536 bits of entropy, which makes guessing impractical; weak custom passphrases are the user's risk, especially with a leaked backup); share grants are permanent on the blocks that carry them; transfers keep the old copy in the sender's chain; the operator can withhold blocks, but clients detect tampering by re-verifying hashes and signatures; there is no recovery for lost passphrases or a lost address backup, and losing both the address backup and browser data also means your own notes cannot be decrypted (shared versions stay readable with their share passphrase). Only https://xto.icu/notes/ is indexable; /notes/address/ and /notes/note/ are noindex query views (?address=, ?id=) and are not listed as pages.
 
 ## Other pages
 
