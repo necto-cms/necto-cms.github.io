@@ -1,6 +1,6 @@
 # XTO (necto)
 
-> XTO is a free collection of 19 browser-based developer, security, and privacy tools at https://xto.icu. No signup or account is required. 10 of the 19 tools run 100% locally with no network requests; the rest call an external API only when you use them. The site is a static export and tool logic runs client-side. It also hosts Crypto Note (https://xto.icu/notes/), a standalone public, append-only note app: notes are encrypted and decrypted in the browser with Web Crypto, and a Cloudflare Worker stores ciphertext and public chain metadata in Cloudflare D1.
+> XTO is a free collection of 19 browser-based developer, security, and privacy tools at https://xto.icu. No signup or account is required. 10 of the 19 tools process data locally in your browser and make no network requests for their tool logic; the other 9 call an external service only when you use them. Main-site pages still load Google Analytics 4 and Google AdSense (see the analytics note below). The site is a static export and tool logic runs client-side. It also hosts Crypto Note (https://xto.icu/notes/), a standalone public, append-only note app: notes are encrypted and decrypted in the browser with Web Crypto, and a Cloudflare Worker stores ciphertext and public chain metadata in Cloudflare D1.
 
 Key facts:
 - Site: https://xto.icu/
@@ -8,11 +8,11 @@ Key facts:
 - Products: https://xto.icu/products/
 - Crypto Note: https://xto.icu/notes/
 - License: MIT (2026)
-- Analytics note: Google Analytics 4 and Google AdSense load on every page of the main site. They do not load on Crypto Note pages (/notes/*), which have no third-party analytics or ad scripts in v1.
+- Analytics note: Google Analytics 4 and Google AdSense load on main-site pages except /404. They do not load on Crypto Note pages (/notes/*), which have no third-party analytics or ad scripts in v1; main-site links to /notes/ are full-page navigations, so no main-site analytics or ad script persists into the Crypto Note app. A small set of product events (promo funnel and aggregate tool usage counters) is sent to Google Analytics 4; no note content, passphrases, or tool inputs are sent.
 
-## Tools that run 100% locally (no network requests)
+## Tools that process data locally in your browser (10 of 19; tool logic makes no network requests)
 
-- [Hash Generator](https://xto.icu/tools/hash-generator/): Computes MD5, SHA-1, SHA-256, SHA-512, SHA-3, and RIPEMD-160 hashes in the browser; input never leaves the page.
+- [Hash Generator](https://xto.icu/tools/hash-generator/): Computes MD5, SHA-1, SHA-256, SHA-512, SHA-3, and RIPEMD-160 hashes in the browser; input stays in the browser.
 - [AI Prompt Lab](https://xto.icu/tools/prompt-lab/): Analyzes prompt quality, generates mutations, compares diffs, estimates token counts, and runs consistency stress tests for LLM prompts; client-side with no API key.
 - [Log Readers Hub](https://xto.icu/tools/log-reader/): Client-side log parsers. The [Laravel Log Reader](https://xto.icu/tools/log-reader/laravel/) filters and searches laravel.log in the browser with no upload; Apache and Nginx parsers are marked coming soon.
 - [DeepSeek Usage Dashboard](https://xto.icu/tools/deepseek-usage/): Parses DeepSeek API CSV usage exports in the browser to show token consumption, costs, cache hit rates, and model breakdowns.
@@ -37,10 +37,10 @@ Key facts:
 
 ## Guides
 
-- [Guides index](https://xto.icu/guides/): Step-by-step tutorials for XTO tools.
-- [How to Obfuscate JavaScript](https://xto.icu/guides/how-to-obfuscate-javascript/): JavaScript obfuscation techniques (identifier renaming, string-array encoding, control-flow flattening, dead-code injection, domain locking), how to obfuscate JS in the browser, and honest limits.
-- [P2P Chat Online Guide](https://xto.icu/guides/p2p-chat-online-guide/): How browser-to-browser chat works: WebRTC data channels, AES-256-GCM message encryption, signaling vs Manual Exchange, and what the signaling server can see.
-- [Private URL Shortener Guide](https://xto.icu/guides/private-url-shortener-guide/): How zero-knowledge encrypted short links work (AES-256-GCM, key in the # fragment), what the server knows, and when plain short links on เฺ.com are the better choice.
+- [Guides index](https://xto.icu/guides/): Step-by-step XTO guides: how to obfuscate JavaScript, how encrypted peer-to-peer chat works, and how zero-knowledge short links hide a destination URL.
+- [How to Obfuscate JavaScript: Free Obfuscator Guide](https://xto.icu/guides/how-to-obfuscate-javascript/): Learn how JavaScript obfuscation works: identifier renaming, string encoding, control flow flattening, and how to obfuscate JS online for free in your browser.
+- [P2P Chat Online: How Peer-to-Peer Browser Chat Works](https://xto.icu/guides/p2p-chat-online-guide/): How peer-to-peer chat works in your browser: WebRTC data channels, AES-256-GCM encryption, what the signaling server sees, and how to start a free P2P chat.
+- [Private URL Shortener Guide: Encrypted Short Links](https://xto.icu/guides/private-url-shortener-guide/): How a private URL shortener works: AES-256-GCM in your browser, the key in the #k= fragment, what the server sees, and when plain short links are enough.
 
 ## Products
 
